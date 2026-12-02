@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Foto from '../src/img/foto.jpeg'
 
 const skills = [
   { name: 'HTML & CSS', level: 90 },
@@ -146,7 +147,7 @@ function App() {
             <div className="photo-shape" />
             <img
               className="hero-photo"
-              src="img/foto.png"
+              src={Foto}
               alt="Foto de Lucas Barbosa"
             />
             <span className="hero-mark">LB</span>
