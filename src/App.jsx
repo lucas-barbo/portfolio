@@ -48,6 +48,7 @@ function ArrowIcon() {
 
 function SectionTitle({ eyebrow, number, title, text, align = 'left' }) {
   return (
+
     <div className={`section-title ${align === 'center' ? 'is-centered' : ''}`}>
       <p className="eyebrow"><span>{number}</span>{eyebrow}</p>
       <h2>{title}</h2>
@@ -56,11 +57,13 @@ function SectionTitle({ eyebrow, number, title, text, align = 'left' }) {
       <p className="section-copy">{text}</p>
       }
     </div>
+
   )
 }
 
 function SkillBar({ name, level }) {
   return (
+
     <div className="skill-bar">
       <div className="skill-label">
         <span>{name}</span>
@@ -70,21 +73,23 @@ function SkillBar({ name, level }) {
         <span style={{ width: `${level}%` }} />
       </div>
     </div>
+
   )
 }
 
 function ProjectCard({ project, isActive, onSelect }) {
   return (
+
     <article className={`project-card ${project.accent} ${isActive ? 'is-active' : ''}`}>
+
       <div className="project-visual" aria-hidden="true">
         <span className="visual-grid" />
         <span className="visual-word">{project.title.split(' ')[0]}</span>
         <span className="visual-dot" />
       </div>
+
       <div className="project-content">
-        <p>
-          {project.type} <span>— {project.year}</span>
-        </p>
+        <p> {project.type} <span>— {project.year}</span> </p>
         <h3>{project.title}</h3>
         <button type="button" onClick={()=>onSelect(project.id)} aria-expanded={isActive}>
           {isActive ? 'Ocultar detalhes' : 'Ver detalhes'} <ArrowIcon />
@@ -92,7 +97,7 @@ function ProjectCard({ project, isActive, onSelect }) {
         {isActive && (
           <div className="project-detail">
             <p>{project.description}</p>
-            <a className="text-link" href={project.link} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a className="text-link" href={project.link} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
             <div>
               {project.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -101,6 +106,7 @@ function ProjectCard({ project, isActive, onSelect }) {
           </div>
         )}
       </div>
+
     </article>
   )
 }
@@ -115,9 +121,7 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Ir para o início">
-          LB<span>.</span>
-        </a>
+        <a className="brand" href="#inicio" aria-label="Ir para o início">LB<span>.</span></a>
         <nav aria-label="Navegação principal">
           <a href="#sobre">Sobre</a>
           <a href="#habilidades">Habilidades</a>
@@ -128,36 +132,26 @@ function App() {
       <main>
         <section className="hero" id="inicio">
           <div className="hero-copy">
-            <p className="eyebrow">
-              <span>01</span>
-              Olá, eu sou
-            </p>
-            <h1>
-              Lucas<br />
-              <em>Barbosa.</em>
-            </h1>
-            <p className="hero-text">
-              Estudante e desenvolvedor em formação. Sempre buscando evoluir minhas
-              habilidades.
-            </p>
+            <p className="eyebrow"><span>01</span> Olá, eu sou</p>
+            <h1>Lucas <br/> <em>Barbosa.</em></h1>
+            <p className="hero-text">Estudante e desenvolvedor em formação. Sempre buscando evoluir minhas habilidades.</p>
+
             <div className="hero-actions">
-              <a className="button button-dark" href="#projetos">
-                Ver projetos <ArrowIcon />
-              </a>
-              <a className="text-link" href="#sobre">
-                Mais sobre mim <span>↓</span>
-              </a>
+              <a className="button button-dark" href="#projetos">Ver projetos <ArrowIcon /></a>
+              <a className="text-link" href="#sobre">Mais sobre mim <span>↓</span></a>
             </div>
           </div>
+
           <div className="hero-photo-wrap">
             <div className="photo-shape" />
             <img
               className="hero-photo"
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
-              alt="Foto de exemplo de Marina Costa"
+              src="img/foto.png"
+              alt="Foto de Lucas Barbosa"
             />
             <span className="hero-mark">LB</span>
           </div>
+
           <aside className="hero-side-note">
             PORTFÓLIO<br />2026 <span>✦</span>
           </aside>
@@ -171,6 +165,7 @@ function App() {
               title={<>Sempre em busca de conhecimento.</>}
             />
           </div>
+
           <div className="about-text">
             <p>
               Sou um estudante apaixonado por tecnologia. Estou construindo meu caminho
@@ -191,10 +186,7 @@ function App() {
               number="03"
               title={<>Habilidades<br /><em>em evolução.</em></>}
             />
-            <p>
-              Estas são algumas das ferramentas que uso e venho desenvolvendo nos meus
-              estudos.
-            </p>
+            <p>Estas são algumas das ferramentas que uso e venho desenvolvendo nos meus estudos.</p>
           </div>
           <div className="skills-panel">
             {skills.map((skill) => (
@@ -224,12 +216,8 @@ function App() {
       </main>
 
       <footer>
-        <a className="brand" href="#inicio">
-          LB<span>.</span>
-        </a>
-        <p>
-          Feito com React + Vite e <span>✦</span> 2026
-        </p>
+        <a className="brand" href="#inicio">LB<span>.</span></a>
+        <p>Feito com React + Vite e <span>✦</span> 2026</p>
       </footer>
     </>
   )

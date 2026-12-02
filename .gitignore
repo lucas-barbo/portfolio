@@ -1,20 +1,13 @@
-# Dependencies and build output
 node_modules/
 dist/
-
-# Environment files
 .env
 .env.*
 !.env.example
-
-# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-
-# Local tooling and editor settings
 .vite/
 .eslintcache
 .cache/
@@ -25,7 +18,5 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
-
-# Operating system files
 .DS_Store
 Thumbs.db
